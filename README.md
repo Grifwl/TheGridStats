@@ -1,95 +1,97 @@
 # TheGridStats
 
-Eina per calcular la variació d'estadístiques d'[Ingress](https://ingress.com) entre dues dates, consultant l'API de [The Grid](https://the-grid.org).
+🌐 [Català](README.ca.md) | [Castellano](README.es.md)
 
-Donat un rang de dates, el programa obté totes les pujades d'estadístiques del període, agafa la primera i l'última, i mostra la diferència de cada estadística que hagi canviat.
+Tool to calculate [Ingress](https://ingress.com) statistics variation between two dates, using the [The Grid](https://the-grid.org) API.
 
----
-
-## Requisits
-
-- Python 3.9 o superior
-- Compte a [The Grid](https://the-grid.org)
-- Clau d'API de The Grid (veure secció següent)
+Given a date range, the program retrieves all statistics uploads for the period, takes the first and the last, and shows the difference for every statistic that has changed.
 
 ---
 
-## Obtenir la clau d'API
+## Requirements
 
-1. Accedeix a [https://the-grid.org/settings](https://the-grid.org/settings)
-2. Busca l'apartat **DATA EXPORT**
-3. Copia la teva clau d'API
+- Python 3.9 or higher
+- Account at [The Grid](https://the-grid.org)
+- The Grid API key (see next section)
 
 ---
 
-## Configuració del fitxer `.env`
+## Getting the API key
 
-A l'arrel del projecte, crea un fitxer anomenat `.env` amb el contingut següent:
+1. Go to [https://the-grid.org/settings](https://the-grid.org/settings)
+2. Find the **DATA EXPORT** section
+3. Copy your API key
+
+---
+
+## Setting up the `.env` file
+
+At the project root, create a file named `.env` with the following content:
 
 ```
-API_KEY=la-teva-clau-aqui
+API_KEY=your-api-key-here
 API_BASE_URL=https://the-grid.org/r/export/
 ```
 
-Substitueix `la-teva-clau-aqui` per la clau que has obtingut a The Grid.
+Replace `your-api-key-here` with the key obtained from The Grid.
 
-> ⚠️ **Important:** Aquest fitxer conté la teva clau privada. Mai el comparteixis ni el pugis a cap repositori.
+> ⚠️ **Important:** This file contains your private key. Never share it or push it to any repository.
 
 ---
 
-## Instal·lació i execució
+## Installation and execution
 
 ### Windows (PowerShell)
 
-**1. Instal·la Python 3**
+**1. Install Python 3**
 
-Descarrega l'instal·lador oficial des de [https://www.python.org/downloads](https://www.python.org/downloads) i executa'l.
+Download the official installer from [https://www.python.org/downloads](https://www.python.org/downloads) and run it.
 
-> ⚠️ **Important:** Durant la instal·lació, marca l'opció **"Add Python to PATH"** abans de clicar Install.
+> ⚠️ **Important:** During installation, check the **"Add Python to PATH"** option before clicking Install.
 
-Comprova que s'ha instal·lat correctament:
+Verify the installation:
 ```powershell
 python --version
 ```
 
-**2. Instal·la Git**
+**2. Install Git**
 
-Descarrega l'instal·lador oficial des de [https://git-scm.com/download/win](https://git-scm.com/download/win) i executa'l amb les opcions per defecte.
+Download the official installer from [https://git-scm.com/download/win](https://git-scm.com/download/win) and run it with default options.
 
-Comprova que s'ha instal·lat correctament:
+Verify the installation:
 ```powershell
 git --version
 ```
 
-**3. Clona o descarrega el projecte**
+**3. Clone the project**
 ```powershell
 git clone https://github.com/Grifwl/TheGridStats.git
 cd TheGridStats
 ```
 
-**4. Crea l'entorn virtual**
+**4. Create the virtual environment**
 ```powershell
 python -m venv .venv
 ```
 
-**5. Activa l'entorn virtual**
+**5. Activate the virtual environment**
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-> Si et dona error de permisos, executa primer:
+> If you get a permissions error, run this first:
 > ```powershell
 > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 > ```
 
-**6. Instal·la les dependències**
+**6. Install dependencies**
 ```powershell
 pip install -r requirements.txt
 ```
 
-**7. Crea el fitxer `.env`** (veure secció anterior)
+**7. Create the `.env` file** (see previous section)
 
-**8. Executa el programa**
+**8. Run the program**
 ```powershell
 python main.py
 ```
@@ -98,83 +100,83 @@ python main.py
 
 ### Linux / WSL (Bash)
 
-**1. Instal·la Python 3 si no el tens**
+**1. Install Python 3 if not already installed**
 ```bash
 sudo apt update
 sudo apt install python3 python3-pip python3-venv
 ```
 
-Comprova que s'ha instal·lat correctament:
+Verify the installation:
 ```bash
 python3 --version
 ```
 
-**2. Instal·la Git si no el tens**
+**2. Install Git if not already installed**
 ```bash
 sudo apt install git
 ```
 
-Comprova que s'ha instal·lat correctament:
+Verify the installation:
 ```bash
 git --version
 ```
 
-**3. Clona o descarrega el projecte**
+**3. Clone the project**
 ```bash
 git clone https://github.com/Grifwl/TheGridStats.git
 cd TheGridStats
 ```
 
-**4. Crea l'entorn virtual**
+**4. Create the virtual environment**
 ```bash
 python3 -m venv .venv
 ```
 
-**5. Activa l'entorn virtual**
+**5. Activate the virtual environment**
 ```bash
 source .venv/bin/activate
 ```
 
-**6. Instal·la les dependències**
+**6. Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-**7. Crea el fitxer `.env`** (veure secció anterior)
+**7. Create the `.env` file** (see previous section)
 
-**8. Executa el programa**
+**8. Run the program**
 ```bash
 python3 main.py
 ```
 
 ---
 
-## Ús del programa
+## Usage
 
-En executar el programa, et demanarà les dates d'inici i fi del període:
-
-```
-Format de data: AAAA-MM-DD o AAAA-MM-DD HH:MM
-Exemples: '2026-02-07' o '2026-02-13 08:00'
-
-Data inicial: 2026-02-07
-Data final:   2026-02-13
-```
-
-Les dates s'introdueixen en **hora local (CET/CEST)**.
-
-Si no especifiques hora:
-- La data inicial s'agafa a les **00:00**
-- La data final s'agafa a les **23:59**
-
-El programa mostrarà la variació de totes les estadístiques que hagin canviat en el període:
+When running the program, it will ask for the start and end dates of the period:
 
 ```
-Període: 2026-02-07 00:00:00+01:00 → 2026-02-13 23:59:59+01:00
-Estadístiques inicials: 2026-02-07 08:12:45+01:00
-Estadístiques finals:   2026-02-13 07:52:30+01:00
+Date format: YYYY-MM-DD or YYYY-MM-DD HH:MM
+Examples: '2026-02-07' or '2026-02-13 08:00'
 
-Canvis:
+Start date: 2026-02-07
+End date:   2026-02-13
+```
+
+Dates are entered in **local time (CET/CEST)**.
+
+If no time is specified:
+- Start date defaults to **00:00**
+- End date defaults to **23:59**
+
+The program will show the variation of all statistics that have changed in the period:
+
+```
+Period: 2026-02-07 00:00:00+01:00 → 2026-02-13 23:59:59+01:00
+Initial statistics: 2026-02-07 08:12:45+01:00
+Final statistics:   2026-02-13 07:52:30+01:00
+
+Changes:
   ap: +24479
   lifetime_ap: +24479
   hacks: +29
@@ -184,11 +186,11 @@ Canvis:
 
 ---
 
-## Estructura del projecte
+## Project structure
 
 ```
 TheGridStats/
-├── domain/                  # Lògica de negoci
+├── domain/                  # Business logic
 │   ├── models/
 │   │   └── statistics/
 │   │       ├── statistics.py
@@ -196,33 +198,33 @@ TheGridStats/
 │   │       └── statistics_difference.py
 │   └── ports/
 │       └── statistics_repository.py
-├── application/             # Casos d'ús
+├── application/             # Use cases
 │   └── use_cases/
 │       └── calculate_statistics_difference.py
-├── infrastructure/          # Comunicació amb l'API
+├── infrastructure/          # API communication
 │   ├── adapters/
 │   │   └── game_api_statistics_adapter.py
 │   └── mappers/
 │       └── api_statistics_mapper.py
-├── tests/                   # Tests automàtics
-├── main.py                  # Punt d'entrada
-├── requirements.txt         # Dependències
-├── .env                     # Clau d'API (no inclòs al repositori)
+├── tests/                   # Automated tests
+├── main.py                  # Entry point
+├── requirements.txt         # Dependencies
+├── .env                     # API key (not included in repository)
 └── .gitignore
 ```
 
 ---
 
-## Dependències
+## Dependencies
 
-| Paquet | Versió mínima | Ús |
-|--------|---------------|----|
-| requests | 2.31.0 | Crida a l'API |
-| python-dotenv | 1.0.0 | Lectura del fitxer `.env` |
-| tzdata | 2024.1 | Zones horàries a Windows |
+| Package | Minimum version | Usage |
+|---------|-----------------|-------|
+| requests | 2.31.0 | API calls |
+| python-dotenv | 1.0.0 | `.env` file reading |
+| tzdata | 2024.1 | Time zones on Windows |
 
 ---
 
-## Llicència
+## License
 
-Projecte personal de codi obert. Pots usar-lo, modificar-lo i compartir-lo lliurement.
+Personal open source project. You are free to use, modify and share it.

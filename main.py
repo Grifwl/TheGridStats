@@ -1,3 +1,4 @@
+# main.py
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
@@ -11,20 +12,20 @@ load_dotenv()
 
 TIMEZONE = ZoneInfo('Europe/Madrid')
 
-DATE_FORMATS = [
-    ('%Y-%m-%d %H:%M', False),   # 2026-02-11 08:00  → amb hora
-    ('%Y-%m-%d', True),           # 2026-02-11        → sense hora
-]
-
 
 def parse_date(prompt: str, is_end_date: bool, example: str) -> datetime:
     """
-    Demana a l'usuari una data i la converteix a datetime amb timezone.
+    Asks the user for a date and converts it to a timezone-aware datetime.
 
-    Si no s'especifica hora:
-    - Data inicial: 00:00
-    - Data final:   23:59
+    If no time is specified:
+    - Start date defaults to 00:00
+    - End date defaults to 23:59
     """
+    DATE_FORMATS = [
+        ('%Y-%m-%d %H:%M', False),
+        ('%Y-%m-%d', True),
+    ]
+
     while True:
         user_input = input(prompt).strip()
 
@@ -43,11 +44,11 @@ def parse_date(prompt: str, is_end_date: bool, example: str) -> datetime:
             except ValueError:
                 continue
 
-        print(f"  Format incorrecte. Exemples vàlids: {example}.")
+        print(f"  Invalid format. Valid examples: {example}")
 
 
 def main():
-    # Configuració
+    # Configuration
     adapter = GameApiStatisticsAdapter(
         api_key=os.getenv('API_KEY'),
         base_url=os.getenv('API_BASE_URL'),
@@ -58,32 +59,32 @@ def main():
         statistics_repository=adapter
     )
 
-    # Dates d'exemple dinàmiques
+    # Dynamic example dates
     example_end = datetime.now(tz=TIMEZONE).strftime('%Y-%m-%d')
     example_start = (datetime.now(tz=TIMEZONE) - timedelta(days=6)).strftime('%Y-%m-%d')
+    example_times = f"'{example_start}' or '{example_end} 08:00'"
 
-    # Demanar dates a l'usuari
-    example_times = f"'{example_start}' o '{example_end} 08:00'"
-    print("Format de data: AAAA-MM-DD o AAAA-MM-DD HH:MM")
-    print(f"Exemples: {example_times}")
+    # Ask for dates
+    print("Date format: YYYY-MM-DD or YYYY-MM-DD HH:MM")
+    print(f"Examples: {example_times}")
     print()
 
-    start_date = parse_date("Data inicial: ", is_end_date=False, example=example_times)
-    end_date = parse_date("Data final:   ", is_end_date=True, example=example_times)
+    start_date = parse_date("Start date: ", is_end_date=False, example=example_times)
+    end_date = parse_date("End date:   ", is_end_date=True, example=example_times)
 
-    # Executar
+    # Execute
     result = use_case.execute(
         start_date=start_date,
         end_date=end_date
     )
 
-    # Mostrar resultats
+    # Show results
     print()
-    print(f"Període: {start_date} → {end_date}")
-    print(f"Estadístiques inicials: {result.initial.date.astimezone(TIMEZONE)}")
-    print(f"Estadístiques finals:   {result.final.date.astimezone(TIMEZONE)}")
+    print(f"Period: {start_date} → {end_date}")
+    print(f"Initial statistics: {result.initial.date.astimezone(TIMEZONE)}")
+    print(f"Final statistics:   {result.final.date.astimezone(TIMEZONE)}")
     print()
-    print("Canvis:")
+    print("Changes:")
     for stat, value in result.get_changes().items():
         print(f"  {stat}: +{value}")
 
