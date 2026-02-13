@@ -52,18 +52,27 @@ Comprova que s'ha instal·lat correctament:
 python --version
 ```
 
-**2. Clona o descarrega el projecte**
+**2. Instal·la Git**
+
+Descarrega l'instal·lador oficial des de [https://git-scm.com/download/win](https://git-scm.com/download/win) i executa'l amb les opcions per defecte.
+
+Comprova que s'ha instal·lat correctament:
+```powershell
+git --version
+```
+
+**3. Clona o descarrega el projecte**
 ```powershell
 git clone https://github.com/Grifwl/TheGridStats.git
 cd TheGridStats
 ```
 
-**3. Crea l'entorn virtual**
+**4. Crea l'entorn virtual**
 ```powershell
 python -m venv .venv
 ```
 
-**4. Activa l'entorn virtual**
+**5. Activa l'entorn virtual**
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
@@ -73,14 +82,14 @@ python -m venv .venv
 > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 > ```
 
-**5. Instal·la les dependències**
+**6. Instal·la les dependències**
 ```powershell
 pip install -r requirements.txt
 ```
 
-**6. Crea el fitxer `.env`** (veure secció anterior)
+**7. Crea el fitxer `.env`** (veure secció anterior)
 
-**7. Executa el programa**
+**8. Executa el programa**
 ```powershell
 python main.py
 ```
@@ -100,30 +109,40 @@ Comprova que s'ha instal·lat correctament:
 python3 --version
 ```
 
-**2. Clona o descarrega el projecte**
+**2. Instal·la Git si no el tens**
+```bash
+sudo apt install git
+```
+
+Comprova que s'ha instal·lat correctament:
+```bash
+git --version
+```
+
+**3. Clona o descarrega el projecte**
 ```bash
 git clone https://github.com/Grifwl/TheGridStats.git
 cd TheGridStats
 ```
 
-**3. Crea l'entorn virtual**
+**4. Crea l'entorn virtual**
 ```bash
 python3 -m venv .venv
 ```
 
-**4. Activa l'entorn virtual**
+**5. Activa l'entorn virtual**
 ```bash
 source .venv/bin/activate
 ```
 
-**5. Instal·la les dependències**
+**6. Instal·la les dependències**
 ```bash
 pip install -r requirements.txt
 ```
 
-**6. Crea el fitxer `.env`** (veure secció anterior)
+**7. Crea el fitxer `.env`** (veure secció anterior)
 
-**7. Executa el programa**
+**8. Executa el programa**
 ```bash
 python3 main.py
 ```
