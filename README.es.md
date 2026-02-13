@@ -31,9 +31,22 @@ En la raíz del proyecto, crea un fichero llamado `.env` con el siguiente conten
 ```
 API_KEY=tu-clave-aqui
 API_BASE_URL=https://the-grid.org/r/export/
+TIMEZONE=Europe/Madrid
 ```
 
 Sustituye `tu-clave-aqui` por la clave obtenida en The Grid.
+
+`TIMEZONE` debe ser un nombre de zona horaria [IANA](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) válido. Algunos ejemplos:
+
+| Zona horaria | Nombre IANA |
+|--------------|-------------|
+| España, Francia, Italia | `Europe/Madrid` |
+| Portugal, UK (invierno) | `Europe/Lisbon` |
+| UK | `Europe/London` |
+| EE.UU. Este | `America/New_York` |
+| EE.UU. Oeste | `America/Los_Angeles` |
+
+Si `TIMEZONE` no está definido o no es válido, el programa intentará usar la zona horaria del sistema. Si tampoco es posible, usará UTC.
 
 > ⚠️ **Importante:** Este fichero contiene tu clave privada. Nunca lo compartas ni lo subas a ningún repositorio.
 

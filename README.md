@@ -31,9 +31,22 @@ At the project root, create a file named `.env` with the following content:
 ```
 API_KEY=your-api-key-here
 API_BASE_URL=https://the-grid.org/r/export/
+TIMEZONE=Europe/London
 ```
 
 Replace `your-api-key-here` with the key obtained from The Grid.
+
+`TIMEZONE` must be a valid [IANA timezone name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). Some examples:
+
+| Timezone | IANA name |
+|----------|-----------|
+| Spain, France, Italy | `Europe/Madrid` |
+| Portugal, UK (winter) | `Europe/Lisbon` |
+| UK | `Europe/London` |
+| USA East | `America/New_York` |
+| USA West | `America/Los_Angeles` |
+
+If `TIMEZONE` is not set or is invalid, the program will try to use the system timezone. If that also fails, it will fall back to UTC.
 
 > ⚠️ **Important:** This file contains your private key. Never share it or push it to any repository.
 

@@ -31,9 +31,22 @@ A l'arrel del projecte, crea un fitxer anomenat `.env` amb el contingut següent
 ```
 API_KEY=la-teva-clau-aqui
 API_BASE_URL=https://the-grid.org/r/export/
+TIMEZONE=Europe/Madrid
 ```
 
 Substitueix `la-teva-clau-aqui` per la clau que has obtingut a The Grid.
+
+`TIMEZONE` ha de ser un nom de zona horària [IANA](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) vàlid. Alguns exemples:
+
+| Zona horària | Nom IANA |
+|--------------|----------|
+| Espanya, França, Itàlia | `Europe/Madrid` |
+| Portugal, UK (hivern) | `Europe/Lisbon` |
+| UK | `Europe/London` |
+| EUA Est | `America/New_York` |
+| EUA Oest | `America/Los_Angeles` |
+
+Si `TIMEZONE` no està definit o no és vàlid, el programa intentarà usar la zona horària del sistema. Si tampoc és possible, farà servir UTC.
 
 > ⚠️ **Important:** Aquest fitxer conté la teva clau privada. Mai el comparteixis ni el pugis a cap repositori.
 

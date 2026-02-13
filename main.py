@@ -1,6 +1,6 @@
-# main.py
 from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from tzlocal import get_localzone
 from dotenv import load_dotenv
 import os
 
@@ -10,10 +10,38 @@ from infrastructure.mappers.api_statistics_mapper import ApiStatisticsMapper
 
 load_dotenv()
 
-TIMEZONE = ZoneInfo('Europe/Madrid')
+
+def get_timezone() -> tuple[ZoneInfo, str]:
+    """
+    Resolves the timezone to use in the following order:
+    1. TIMEZONE variable from .env file
+    2. System timezone
+    3. UTC as fallback
+
+    Returns a tuple with the ZoneInfo object and a message indicating the source.
+    """
+    # 1. Try .env
+    tz_env = os.getenv('TIMEZONE')
+    if tz_env:
+        try:
+            tz = ZoneInfo(tz_env)
+            return tz, f"Timezone from .env: {tz_env}"
+        except ZoneInfoNotFoundError:
+            print(f"  Warning: '{tz_env}' is not a valid timezone. Trying system timezone...")
+
+    # 2. Try system timezone
+    try:
+        tz = get_localzone()
+        tz_name = str(tz)
+        return tz, f"Timezone from system: {tz_name}"
+    except Exception:
+        pass
+
+    # 3. Fallback to UTC
+    return ZoneInfo('UTC'), "Timezone: UTC (fallback)"
 
 
-def parse_date(prompt: str, is_end_date: bool, example: str) -> datetime:
+def parse_date(prompt: str, is_end_date: bool, example: str, timezone: ZoneInfo) -> datetime:
     """
     Asks the user for a date and converts it to a timezone-aware datetime.
 
@@ -39,7 +67,7 @@ def parse_date(prompt: str, is_end_date: bool, example: str) -> datetime:
                     else:
                         parsed = parsed.replace(hour=0, minute=0, second=0)
 
-                return parsed.replace(tzinfo=TIMEZONE)
+                return parsed.replace(tzinfo=timezone)
 
             except ValueError:
                 continue
@@ -48,6 +76,9 @@ def parse_date(prompt: str, is_end_date: bool, example: str) -> datetime:
 
 
 def main():
+    # Resolve timezone
+    timezone, tz_message = get_timezone()
+
     # Configuration
     adapter = GameApiStatisticsAdapter(
         api_key=os.getenv('API_KEY'),
@@ -60,17 +91,19 @@ def main():
     )
 
     # Dynamic example dates
-    example_end = datetime.now(tz=TIMEZONE).strftime('%Y-%m-%d')
-    example_start = (datetime.now(tz=TIMEZONE) - timedelta(days=6)).strftime('%Y-%m-%d')
+    example_end = datetime.now(tz=timezone).strftime('%Y-%m-%d')
+    example_start = (datetime.now(tz=timezone) - timedelta(days=6)).strftime('%Y-%m-%d')
     example_times = f"'{example_start}' or '{example_end} 08:00'"
 
     # Ask for dates
+    print(f"{tz_message}")
+    print()
     print("Date format: YYYY-MM-DD or YYYY-MM-DD HH:MM")
     print(f"Examples: {example_times}")
     print()
 
-    start_date = parse_date("Start date: ", is_end_date=False, example=example_times)
-    end_date = parse_date("End date:   ", is_end_date=True, example=example_times)
+    start_date = parse_date("Start date: ", is_end_date=False, example=example_times, timezone=timezone)
+    end_date = parse_date("End date:   ", is_end_date=True, example=example_times, timezone=timezone)
 
     # Execute
     result = use_case.execute(
@@ -81,8 +114,8 @@ def main():
     # Show results
     print()
     print(f"Period: {start_date} → {end_date}")
-    print(f"Initial statistics: {result.initial.date.astimezone(TIMEZONE)}")
-    print(f"Final statistics:   {result.final.date.astimezone(TIMEZONE)}")
+    print(f"Initial statistics: {result.initial.date.astimezone(timezone)}")
+    print(f"Final statistics:   {result.final.date.astimezone(timezone)}")
     print()
     print("Changes:")
     for stat, value in result.get_changes().items():
