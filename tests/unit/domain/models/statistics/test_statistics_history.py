@@ -3,32 +3,38 @@ import pytest
 from domain.models.statistics import Statistics, StatisticsHistory
 
 
+@pytest.fixture(scope="session")
+def now() -> datetime:
+    """Executed once per test session, shared by all tests"""
+    return datetime.now()
+
+
 @pytest.fixture
-def history() -> StatisticsHistory:
+def history(now) -> StatisticsHistory:
     """Construeix un StatisticsHistory amb 4 elements desordenats"""
     uploads = [
-        Statistics(date=datetime.now(), stats={'stat_a': 10}),
-        Statistics(date=datetime.now() - timedelta(minutes=5), stats={'stat_a': 10}),
-        Statistics(date=datetime.now() + timedelta(minutes=5), stats={'stat_a': 10}),
-        Statistics(date=datetime.now() + timedelta(minutes=2), stats={'stat_a': 10}),
+        Statistics(date=now, stats={'stat_a': 10}),
+        Statistics(date=now - timedelta(minutes=5), stats={'stat_a': 10}),
+        Statistics(date=now + timedelta(minutes=5), stats={'stat_a': 10}),
+        Statistics(date=now + timedelta(minutes=2), stats={'stat_a': 10}),
     ]
     return StatisticsHistory(uploads=uploads)
 
 
 @pytest.fixture
-def first() -> Statistics:
+def first(now) -> Statistics:
     """L'element que hauria de ser el primer (data més antiga)"""
     return Statistics(
-        date=datetime.now() - timedelta(minutes=5),
+        date=now - timedelta(minutes=5),
         stats={'stat_a': 10}
     )
 
 
 @pytest.fixture
-def last() -> Statistics:
+def last(now) -> Statistics:
     """L'element que hauria de ser l'últim (data més nova)"""
     return Statistics(
-        date=datetime.now() + timedelta(minutes=5),
+        date=now + timedelta(minutes=5),
         stats={'stat_a': 10}
     )
 

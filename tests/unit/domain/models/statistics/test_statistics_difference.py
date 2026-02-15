@@ -3,10 +3,16 @@ import pytest
 from domain.models.statistics import Statistics, StatisticsDifference
 
 
+@pytest.fixture(scope="session")
+def now() -> datetime:
+    """Executed once per test session, shared by all tests"""
+    return datetime.now()
+
+
 @pytest.fixture
-def initial() -> Statistics:
+def initial(now) -> Statistics:
     return Statistics(
-        date=datetime.now() - timedelta(days=30),
+        date=now - timedelta(days=30),
         stats={
             'stat_a': 100,
             'stat_b': 50,
@@ -16,9 +22,9 @@ def initial() -> Statistics:
 
 
 @pytest.fixture
-def final() -> Statistics:
+def final(now) -> Statistics:
     return Statistics(
-        date=datetime.now(),
+        date=now,
         stats={
             'stat_a': 150,   # Ha augmentat
             'stat_b': 50,    # Igual
@@ -49,13 +55,13 @@ def test_new_key_shows_final_value(difference):
     assert changes['stat_d'] == 75
 
 
-def test_no_changes_returns_empty():
+def test_no_changes_returns_empty(now):
     initial = Statistics(
-        date=datetime.now() - timedelta(days=30),
+        date=now - timedelta(days=30),
         stats={'stat_a': 100}
     )
     final = Statistics(
-        date=datetime.now(),
+        date=now,
         stats={'stat_a': 100}
     )
     diff = StatisticsDifference(initial=initial, final=final)
@@ -63,13 +69,13 @@ def test_no_changes_returns_empty():
     assert diff.get_changes() == {}
 
 
-def test_only_final_keys_are_considered():
+def test_only_final_keys_are_considered(now):
     initial = Statistics(
-        date=datetime.now() - timedelta(days=30),
+        date=now - timedelta(days=30),
         stats={'stat_a': 100, 'old_stat': 999}
     )
     final = Statistics(
-        date=datetime.now(),
+        date=now,
         stats={'stat_a': 150}
     )
     diff = StatisticsDifference(initial=initial, final=final)
