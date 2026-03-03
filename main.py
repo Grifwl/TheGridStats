@@ -11,6 +11,11 @@ from infrastructure.mappers.api_statistics_mapper import ApiStatisticsMapper
 load_dotenv()
 
 
+def format_number(n: int | float) -> str:
+    """Format number with space as thousands separator"""
+    return f"{n:_}".replace('_', ' ')
+
+
 def get_timezone() -> tuple[ZoneInfo, str]:
     """
     Resolves the timezone to use in the following order:
@@ -119,7 +124,7 @@ def main():
     print()
     print("Changes:")
     for stat, value in result.get_changes().items():
-        print(f"  {stat}: +{value}")
+        print(f"  {stat}: +{format_number(value)}")
 
 
 if __name__ == "__main__":
