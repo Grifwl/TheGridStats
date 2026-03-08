@@ -190,8 +190,8 @@ Initial statistics: 2026-02-07 08:12:45+01:00
 Final statistics:   2026-02-13 07:52:30+01:00
 
 Changes:
-  ap: +24479
-  lifetime_ap: +24479
+  ap: +24 479
+  lifetime_ap: +24 479
   hacks: +29
   drone_hacks: +29
   ...
