@@ -176,7 +176,7 @@ Start date: 2026-02-07
 End date:   2026-02-13
 ```
 
-Dates are entered in **local time (CET/CEST)**.
+Dates are entered in **local time**.
 
 If no time is specified:
 - Start date defaults to **00:00**

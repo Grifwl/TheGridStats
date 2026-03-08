@@ -176,7 +176,7 @@ Data inicial: 2026-02-07
 Data final:   2026-02-13
 ```
 
-Les dates s'introdueixen en **hora local (CET/CEST)**.
+Les dates s'introdueixen en **hora local**.
 
 Si no especifiques hora:
 - La data inicial s'agafa a les **00:00**
